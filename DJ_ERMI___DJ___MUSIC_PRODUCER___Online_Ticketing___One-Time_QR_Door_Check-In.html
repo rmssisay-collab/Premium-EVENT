@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ ERMI — DJ &amp; MUSIC PRODUCER | Online Ticketing &amp; Door Check-In</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter & Noto Sans Ethiopic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QRious for crisp, reliable HTML5 Canvas QR code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <!-- jsQR fallback for camera QR scanning -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            950: '#090a0d',
+                            900: '#0d0e12',
+                            850: '#111319',
+                            800: '#15171e',
+                            700: '#1f232e',
+                        },
+                        gold: {
+                            300: '#f3d266',
+                            400: '#d4af37',
+                            500: '#b89225',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #0d0e12;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #f3d266 45%, #d4af37 85%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-glow {
+            box-shadow: 0 0 45px -12px rgba(212, 175, 55, 0.22), 0 20px 40px -15px rgba(0, 0, 0, 0.85);
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-eticket, #printable-eticket * { visibility: visible; }
+            #printable-eticket {
+                position: fixed;
+                left: 50%;
+                top: 20px;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 440px;
+                background: #0d0e12 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-charcoal-900 text-gray-200 antialiased selection:bg-gold-400 selection:text-charcoal-950">
+
+    <!-- ===================================================================== -->
+    <!-- TOP HEADER & NAVIGATION                                               -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-charcoal-950/90 border-b border-gold-400/20 no-print">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:h-20 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
+            <!-- Brand Emblem -->
+            <button type="button" onclick="switchView('guest')" class="flex items-center gap-3 text-left cursor-pointer shrink-0">
+                <div id="header-logo-box" class="w-11 h-11 rounded-2xl bg-charcoal-800 border border-gold-400/45 flex items-center justify-center overflow-hidden shadow-md">
+                    <!-- Custom DJ ERMI SVG Emblem -->
+                    <svg id="default-brand-svg" viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="64" height="64" rx="14" fill="#111319"/>
+                        <path d="M14 34V28C14 18.0589 22.0589 10 32 10C41.9411 10 50 18.0589 50 28V34" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M5 32H9L11.5 22L14.5 41L17 32H20" stroke="#f3d266" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M44 32H47L49.5 22L52.5 41L55 32H59" stroke="#f3d266" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="32" y="37" text-anchor="middle" fill="#f3d266" font-family="Inter, sans-serif" font-weight="900" font-size="14" letter-spacing="-0.5">DJE</text>
+                        <text x="32" y="53" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="800" font-size="7.2" letter-spacing="1.2">DJ ERMI</text>
+                    </svg>
+                    <img id="custom-brand-img" src="" alt="DJ ERMI Logo" class="hidden w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="font-black tracking-wider text-sm sm:text-lg text-white block leading-tight">DJ ERMI LIVE NIGHT</span>
+                    <span class="text-[10px] sm:text-[11px] text-gold-400 tracking-widest uppercase font-bold">DJ ERMI — DJ &amp; MUSIC PRODUCER</span>
+                </div>
+            </button>
+
+            <!-- Right Controls -->
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <!-- Collapsible UPDATED Banner Toggle -->
+                <button type="button" onclick="toggleUpdatedBanner()" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-amber-300 text-charcoal-950 text-[10px] sm:text-xs font-black tracking-wide uppercase shadow hover:brightness-105 transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-i18n="updated_pill">UPDATED • የቅርብ ጊዜ ለውጦች</span>
+                </button>
+
+                <!-- Share & QR Modal Trigger -->
+                <button type="button" onclick="openShareModal()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-gold-400/35 text-xs font-bold text-gold-300 transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden md:inline" data-i18n="share_qr_btn">Share &amp; QR</span>
+                </button>
+
+                <!-- Bilingual Toggle (EN / አማርኛ) -->
+                <button type="button" onclick="toggleLang()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-xs font-extrabold text-white transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-language text-gold-400"></i>
+                    <span id="lang-toggle-text">EN / አማርኛ</span>
+                </button>
+
+                <!-- Main View Switcher -->
+                <nav class="flex items-center bg-charcoal-800 p-1 rounded-xl border border-white/15">
+                    <button type="button" id="tab-btn-guest" onclick="switchView('guest')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gold-400 text-charcoal-950 transition cursor-pointer">
+                        <span data-i18n="nav_guest">Guest Ticket</span>
+                    </button>
+                    <button type="button" id="tab-btn-organizer" onclick="switchView('organizer')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-qrcode text-gold-400"></i>
+                        <span data-i18n="nav_organizer">Organizer &amp; Door</span>
+                        <span id="nav-pending-count" class="px-1.5 py-0.5 text-[10px] font-black rounded-full bg-amber-500/25 text-amber-300 border border-amber-400/40">1</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0 no-print"></div>
+
+    <!-- Collapsible "UPDATED • የቅርብ ጊዜ ለውጦች" Summary Banner -->
+    <section id="updated-banner" class="bg-charcoal-850 border-b border-gold-400/30 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-emerald-400 text-charcoal-950 text-[10px] font-black uppercase">UPDATED</span>
+                    <h2 class="text-xs sm:text-sm font-extrabold text-white" data-i18n="banner_title">One-Time QR Entry Lock, VIP/VVIP Beverage Rules &amp; Mitet Policy</h2>
+                </div>
+                <button type="button" onclick="toggleUpdatedBanner()" class="text-xs text-gray-400 hover:text-white px-2.5 py-1 rounded-lg bg-charcoal-800 cursor-pointer" data-i18n="hide_btn">Hide</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                <div class="p-3 rounded-2xl bg-charcoal-900 border border-emerald-400/30">
+                    <span class="font-black text-emerald-300 uppercase text-[10px] block mb-0.5" data-i18n="b1_tag">1. One-Time QR Entry Protection</span>
+                    <p class="text-gray-200" data-i18n="b1_desc">Each approved ticket (e.g. MP-112158) can enter ONLY ONCE. Re-scanning or clicking Check-In again is blocked immediately.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-rose-950/35 border border-rose-400/35">
+                    <span class="font-black text-rose-300 uppercase text-[10px] block mb-0.5" data-i18n="b2_tag">2. VIP &amp; VVIP Beverage Restriction</span>
+                    <p class="text-rose-100" data-i18n="b2_desc">No Beer (ቢራ) or Jambo (ጃምቦ) on VIP &amp; VVIP (አይቻልም).</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-950/30 border border-amber-400/35">
+                    <span class="font-black text-amber-300 uppercase text-[10px] block mb-0.5" data-i18n="b3_tag">3. Mitet (ሚጥ) Policy &amp; Payment</span>
+                    <p class="text-amber-100" data-i18n="b3_desc">Mitet (ሚጥ) service follows venue bar rules. Pay via Telebirr (0962403931) or CBE (1000607809783).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: GUEST TICKET VIEW (DEFAULT)                                   -->
+    <!-- ===================================================================== -->
+    <main id="view-guest" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+        <!-- HERO EVENT CARD + BRAND LOGO UPLOAD/RESET -->
+        <section class="rounded-3xl bg-gradient-to-br from-charcoal-800 via-charcoal-850 to-charcoal-950 border border-gold-400/30 p-6 sm:p-8 gold-glow">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/35 text-xs font-bold text-gold-300">
+                        <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
+                        <span data-i18n="hero_pill">Official Online Ticketing • ኦንላይን ትኬት መቁረጫ</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black tracking-tight gold-gradient-text leading-tight">
+                        DJ ERMI LIVE NIGHT
+                    </h1>
+                    <p class="text-sm sm:text-base text-gray-300 font-medium" data-i18n="hero_sub">
+                        DJ ERMI — DJ &amp; MUSIC PRODUCER live in Addis Ababa. Book your pass online, pay via Telebirr or CBE, and receive a one-time scannable QR E-Ticket.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-2xl bg-charcoal-900/90 border border-white/10 flex items-center gap-3">
+                            <i class="fa-regular fa-calendar-check text-gold-400 text-lg"></i>
+                            <div>
+                                <span class="text-[11px] text-gray-400 block" data-i18n="date_label">Date &amp; Time / ቀን እና ሰዓት</span>
+                                <strong class="text-white">Sat, Dec 19, 2026 • 9:00 PM (3:00 LT)</strong>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-charcoal-900/90 border border-white/10 flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-400 text-lg"></i>
+                            <div>
+                                <span class="text-[11px] text-gray-400 block" data-i18n="venue_label">Venue / ቦታ</span>
+                                <strong class="text-white">Skyline Lounge, Bole, Addis Ababa</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prominent Policy Box -->
+                    <div class="rounded-2xl bg-rose-950/40 border border-rose-400/40 p-4 space-y-1.5">
+                        <p class="text-xs sm:text-sm font-extrabold text-rose-200 flex items-center gap-2">
+                            <i class="fa-solid fa-ban text-rose-400 shrink-0"></i>
+                            <span data-i18n="policy_beer">No Beer (ቢራ) or Jambo (ጃምቦ) on VIP &amp; VVIP (አይቻልም).</span>
+                        </p>
+                        <p class="text-xs text-amber-200 flex items-start gap-2">
+                            <i class="fa-solid fa-wine-glass text-amber-400 mt-0.5 shrink-0"></i>
+                            <span data-i18n="policy_mitet">Mitet (ሚጥ) Policy: Miteṭ (ሚጥ) service follows venue bar rules; Beer (ቢራ) and Jambo (ጃምቦ) are NOT allowed on VIP &amp; VVIP.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Emblem & Logo Customization Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl bg-charcoal-900 border border-gold-400/30 p-6 flex flex-col items-center text-center space-y-4">
+                        <div class="w-40 h-40 rounded-3xl bg-charcoal-850 border-2 border-gold-400/45 flex items-center justify-center overflow-hidden shadow-inner">
+                            <svg id="hero-brand-svg" viewBox="0 0 160 160" class="w-36 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="160" height="160" rx="28" fill="#111319"/>
+                                <circle cx="80" cy="80" r="68" stroke="#d4af37" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4"/>
+                                <path d="M40 86V72C40 49.9086 57.9086 32 80 32C102.091 32 120 49.9086 120 72V86" stroke="#d4af37" stroke-width="6" stroke-linecap="round"/>
+                                <rect x="31" y="74" width="14" height="28" rx="7" fill="#d4af37"/>
+                                <rect x="115" y="74" width="14" height="28" rx="7" fill="#d4af37"/>
+                                <text x="80" y="92" text-anchor="middle" fill="#f3d266" font-family="Inter, sans-serif" font-weight="900" font-size="30">DJE</text>
+                                <text x="80" y="122" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="900" font-size="14" letter-spacing="2">DJ ERMI</text>
+                                <text x="80" y="137" text-anchor="middle" fill="#d4af37" font-family="Inter, sans-serif" font-weight="700" font-size="7.5" letter-spacing="1.4">DJ &amp; MUSIC PRODUCER</text>
+                            </svg>
+                            <img id="hero-brand-img" src="" alt="DJ ERMI Custom Emblem" class="hidden w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h2 class="text-base font-black text-gold-300 tracking-wider uppercase">DJ ERMI — DJ &amp; MUSIC PRODUCER</h2>
+                            <p class="text-xs text-gray-400 mt-1" data-i18n="logo_hint">Upload a custom brand emblem or reset to the default gold crest.</p>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2">
+                            <label class="px-3.5 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-gold-400/40 text-xs font-bold text-gold-300 cursor-pointer transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-upload"></i>
+                                <span data-i18n="upload_logo">Upload Logo</span>
+                                <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetLogo()" class="px-3.5 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-xs font-semibold text-gray-300 cursor-pointer transition">
+                                <span data-i18n="reset_logo">Reset</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACKAGES + COMPARISON TABLE + E-TICKET LOOKUP + BOOKING FORM -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left 7 Columns: Packages & E-Ticket Lookup -->
+            <div class="lg:col-span-7 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-2xl font-black text-white" data-i18n="pkg_heading">1. Select Ticket Package (ETB)</h2>
+                        <p class="text-xs text-gray-400" data-i18n="pkg_sub">Filter by tier or view the side-by-side comparison table.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 bg-charcoal-800 p-1.5 rounded-2xl border border-white/10 self-start">
+                        <button type="button" onclick="filterPkgTab('all')" data-ptab="all" class="pkg-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-400 text-charcoal-950 cursor-pointer" data-i18n="tab_all">All (4)</button>
+                        <button type="button" onclick="filterPkgTab('standard')" data-ptab="standard" class="pkg-tab px-3 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white cursor-pointer" data-i18n="tab_std">Regular &amp; VIP</button>
+                        <button type="button" onclick="filterPkgTab('exclusive')" data-ptab="exclusive" class="pkg-tab px-3 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white cursor-pointer" data-i18n="tab_exc">VVIP &amp; With DJ</button>
+                        <button type="button" onclick="toggleCompareTable()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gold-300 border border-gold-400/30 hover:bg-gold-400/15 cursor-pointer">
+                            <i class="fa-solid fa-table-columns mr-1"></i><span data-i18n="compare_btn">Compare</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side Comparison Table -->
+                <div id="compare-table-box" class="hidden rounded-3xl bg-charcoal-800 border border-gold-400/30 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-charcoal-950 text-gray-300 border-b border-white/10">
+                                <tr>
+                                    <th class="p-3">Feature</th>
+                                    <th class="p-3 text-white">Regular (500)</th>
+                                    <th class="p-3 text-sky-300">VIP (2,500)</th>
+                                    <th class="p-3 text-gold-300">VVIP (10,000)</th>
+                                    <th class="p-3 text-fuchsia-300">With DJ (5,000)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/10 text-gray-300">
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Zone Access</td>
+                                    <td class="p-3">Main Entrance</td>
+                                    <td class="p-3">VIP Lounge</td>
+                                    <td class="p-3">VVIP Table &amp; Front Stage</td>
+                                    <td class="p-3">Backstage / DJ Booth Meet &amp; Photo</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Beer (ቢራ) &amp; Jambo (ጃምቦ)</td>
+                                    <td class="p-3 text-emerald-400">Main Bar</td>
+                                    <td class="p-3 text-rose-400 font-bold">NO (አይቻልም)</td>
+                                    <td class="p-3 text-rose-400 font-bold">NO (አይቻልም)</td>
+                                    <td class="p-3 text-amber-300">Booth Rules Apply</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-white">Mitet (ሚጥ) Policy</td>
+                                    <td class="p-3 text-amber-200">Venue Bar Rules</td>
+                                    <td class="p-3 text-amber-200">Venue Bar Rules</td>
+                                    <td class="p-3 text-amber-200">Venue Bar Rules</td>
+                                    <td class="p-3 text-amber-200">Venue Bar Rules</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Package Cards Grid -->
+                <div id="packages-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+                <!-- CHECK APPROVAL STATUS & GET E-TICKET LOOKUP BOX -->
+                <div class="rounded-3xl bg-charcoal-800 border border-gold-400/35 p-6 space-y-4 shadow-xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0">
+                            <i class="fa-solid fa-qrcode text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-white" data-i18n="lookup_heading">Check Approval Status &amp; Get E-Ticket</h3>
+                            <p class="text-xs text-gray-400" data-i18n="lookup_sub">Search by Ticket ID (e.g. MP-112158, TK-482910), Booking Code (BK-519034), or Phone.</p>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleGuestLookup(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="lookup-query-input" placeholder="MP-112158, BK-519034, or 0903750482" class="flex-1 px-4 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-gold-400 hover:bg-gold-300 text-charcoal-950 font-black text-xs sm:text-sm transition cursor-pointer shrink-0">
+                            <span data-i18n="lookup_btn">Get E-Ticket</span>
+                        </button>
+                    </form>
+
+                    <!-- Quick Sample Lookup Pills -->
+                    <div class="flex flex-wrap items-center gap-2 text-[11px] text-gray-400">
+                        <span>Quick test:</span>
+                        <button type="button" onclick="quickLookup('MP-112158')" class="px-2.5 py-1 rounded-lg bg-charcoal-900 hover:bg-charcoal-700 border border-gold-400/30 text-gold-300 font-mono cursor-pointer">MP-112158 (Approved)</button>
+                        <button type="button" onclick="quickLookup('TK-482910')" class="px-2.5 py-1 rounded-lg bg-charcoal-900 hover:bg-charcoal-700 border border-white/15 text-gray-300 font-mono cursor-pointer">TK-482910 (VIP)</button>
+                        <button type="button" onclick="quickLookup('BK-519034')" class="px-2.5 py-1 rounded-lg bg-charcoal-900 hover:bg-charcoal-700 border border-white/15 text-amber-300 font-mono cursor-pointer">BK-519034 (Pending)</button>
+                    </div>
+
+                    <div id="lookup-results-area" class="space-y-3"></div>
+                </div>
+            </div>
+
+            <!-- Right 5 Columns: Payment Channels & Guest Booking Form -->
+            <div class="lg:col-span-5">
+                <form id="booking-form" onsubmit="submitGuestBooking(event)" class="rounded-3xl bg-charcoal-800 border border-gold-400/25 p-6 sm:p-7 space-y-5 gold-glow">
+                    <div class="border-b border-white/10 pb-4">
+                        <h2 class="text-xl font-black text-white" data-i18n="book_heading">2. Pay &amp; Book Your Ticket</h2>
+                        <p class="text-xs text-gray-400 mt-1" data-i18n="book_sub">Transfer to Telebirr or CBE below, then submit your Transaction ID.</p>
+                    </div>
+
+                    <!-- Payment Channels with One-Click Copy -->
+                    <div class="space-y-2.5">
+                        <div class="p-3.5 rounded-2xl bg-charcoal-900 border border-sky-400/30 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-sky-300 uppercase block">Telebirr</span>
+                                <span class="font-mono font-black text-base text-white">0962403931</span>
+                            </div>
+                            <button type="button" onclick="copyText('0962403931', 'Telebirr')" class="px-3 py-1.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-xs font-bold text-gold-300 cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-charcoal-900 border border-purple-400/30 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] font-bold text-purple-300 uppercase block">Commercial Bank of Ethiopia (CBE)</span>
+                                <span class="font-mono font-black text-base text-white">1000607809783</span>
+                            </div>
+                            <button type="button" onclick="copyText('1000607809783', 'CBE')" class="px-3 py-1.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-xs font-bold text-gold-300 cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1"></i>Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Guest Inputs -->
+                    <div class="space-y-3.5 text-sm">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_name">Full Name / ሙሉ ስም *</label>
+                            <input type="text" id="bk-name" required placeholder="e.g. Ermias Negestat" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_phone">Phone Number / ስልክ *</label>
+                                <input type="tel" id="bk-phone" required placeholder="0903750482" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_guests">Guests / ብዛት</label>
+                                <input type="number" id="bk-guests" min="1" max="20" value="1" oninput="updateBookingTotal()" class="w-full px-3 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white font-bold text-center focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_pkg">Package / ፓኬጅ</label>
+                            <select id="bk-package" onchange="selectPackageFromDropdown(this.value)" class="w-full px-4 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold focus:outline-none focus:border-gold-400">
+                                <option value="regular">Regular Ticket — 500 ETB</option>
+                                <option value="vip">VIP Ticket — 2,500 ETB</option>
+                                <option value="vvip">VVIP Ticket — 10,000 ETB</option>
+                                <option value="dj">Ticket with DJ — 5,000 ETB</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_method">Payment Method</label>
+                                <select id="bk-method" class="w-full px-3.5 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white font-semibold focus:outline-none focus:border-gold-400">
+                                    <option value="Telebirr">Telebirr (0962403931)</option>
+                                    <option value="CBE">CBE (1000607809783)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_tx">Transaction ID *</label>
+                                <input type="text" id="bk-txref" required placeholder="e.g. FT263379012" class="w-full px-3.5 py-3 rounded-xl bg-charcoal-900 border border-white/15 text-white font-mono placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-300 mb-1" data-i18n="f_notes">Notes (Optional) / ማስታወሻ</label>
+                            <input type="text" id="bk-notes" placeholder="Table request or arrival time..." class="w-full px-4 py-2.5 rounded-xl bg-charcoal-900 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        </div>
+                    </div>
+
+                    <!-- Policy Acknowledgment -->
+                    <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-charcoal-900 border border-white/10 text-xs text-gray-300 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 w-4 h-4 accent-gold-400 shrink-0">
+                        <span data-i18n="f_ack">I confirm No Beer (ቢራ) or Jambo (ጃምቦ) on VIP &amp; VVIP, Mitet (ሚጥ) bar rules apply, and my QR ticket is valid for ONE-TIME entry only.</span>
+                    </label>
+
+                    <!-- Total Bar -->
+                    <div class="p-4 rounded-2xl bg-charcoal-950 border border-gold-400/25 flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gray-400" data-i18n="total_lbl">Total Amount</span>
+                        <span id="bk-total-display" class="text-2xl font-black text-gold-300">500 ETB</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 hover:brightness-105 text-charcoal-950 font-black text-sm sm:text-base transition shadow-lg cursor-pointer">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i>
+                        <span data-i18n="submit_bk_btn">Submit Booking Request</span>
+                    </button>
+
+                    <div id="bk-submitted-banner" class="hidden p-4 rounded-2xl bg-amber-950/40 border border-amber-400/40 text-xs space-y-1"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- PREMIUM EVENT PLANNER SECTION -->
+        <section class="rounded-3xl bg-charcoal-800 border border-gold-400/25 overflow-hidden">
+            <button type="button" onclick="toggleEventPlanner()" class="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-charcoal-700/40 transition cursor-pointer">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gold-400/15 border border-gold-400/35 flex items-center justify-center text-gold-300 shrink-0">
+                        <i class="fa-solid fa-clipboard-check text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-gold-400 block">DJ ERMI — DJ &amp; MUSIC PRODUCER</span>
+                        <h2 class="text-lg sm:text-xl font-black text-white" data-i18n="planner_title">Premium Event Planner / የፕሪሚየም ዝግጅት እቅድ</h2>
+                    </div>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-charcoal-900 border border-white/15 text-xs font-bold text-gold-300 shrink-0">
+                    <span id="planner-badge-pct">50%</span> <i id="planner-chevron" class="fa-solid fa-chevron-down ml-1"></i>
+                </span>
+            </button>
+
+            <div id="planner-body" class="hidden p-6 pt-2 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Readiness Checklist -->
+                <div class="lg:col-span-7 space-y-3">
+                    <h3 class="text-sm font-extrabold text-white" data-i18n="checklist_lbl">Event Readiness Checklist</h3>
+                    <form onsubmit="addPlannerTask(event)" class="flex gap-2">
+                        <input type="text" id="new-task-input" required placeholder="Add custom task (e.g. Test VVIP table service)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-charcoal-900 border border-white/15 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-gold-400 text-charcoal-950 font-black text-xs cursor-pointer">+ Add</button>
+                    </form>
+                    <div id="planner-checklist" class="space-y-2"></div>
+                </div>
+
+                <!-- Run-of-Show Timetable -->
+                <div class="lg:col-span-5 space-y-3">
+                    <h3 class="text-sm font-extrabold text-white" data-i18n="timetable_lbl">Run-of-Show Timetable</h3>
+                    <div id="planner-timetable" class="space-y-2"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: ORGANIZER & DOOR CHECK-IN VIEW                                -->
+    <!-- ===================================================================== -->
+    <main id="view-organizer" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+        <!-- Live Stats Bar -->
+        <section class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+            <div class="p-4 rounded-2xl bg-charcoal-800 border border-white/10">
+                <span class="text-[11px] text-gray-400 font-bold uppercase block" data-i18n="stat_total">Total Bookings</span>
+                <span id="stat-total" class="text-2xl font-black text-white mt-1 block">0</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal-800 border border-amber-400/30">
+                <span class="text-[11px] text-amber-300 font-bold uppercase block" data-i18n="stat_pending">Pending Approval</span>
+                <span id="stat-pending" class="text-2xl font-black text-amber-300 mt-1 block">0</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal-800 border border-emerald-400/30">
+                <span class="text-[11px] text-emerald-300 font-bold uppercase block" data-i18n="stat_approved">Approved Ready</span>
+                <span id="stat-approved" class="text-2xl font-black text-emerald-300 mt-1 block">0</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-charcoal-800 border border-rose-400/30">
+                <span class="text-[11px] text-rose-300 font-bold uppercase block" data-i18n="stat_used">Checked In (Used)</span>
+                <span id="stat-used" class="text-2xl font-black text-rose-300 mt-1 block">0</span>
+            </div>
+            <div class="col-span-2 sm:col-span-1 p-4 rounded-2xl bg-charcoal-800 border border-gold-400/35">
+                <span class="text-[11px] text-gold-300 font-bold uppercase block" data-i18n="stat_rev">Revenue (ETB)</span>
+                <span id="stat-revenue" class="text-xl sm:text-2xl font-black text-gold-300 mt-1 block">0 ETB</span>
+            </div>
+        </section>
+
+        <!-- DOOR QR SCANNER & ONE-TIME ENTRY VERIFICATION PANEL -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 rounded-3xl bg-charcoal-800 border border-gold-400/35 p-6 space-y-5 gold-glow">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-gold-400 block" data-i18n="door_kicker">ONE-TIME ENTRY LOCK ACTIVE</span>
+                        <h2 class="text-xl font-black text-white" data-i18n="door_heading">Door QR &amp; ID Check-In</h2>
+                        <p class="text-xs text-gray-400 mt-0.5" data-i18n="door_sub">Scan QR code or enter Ticket ID / Booking Code. Duplicate scans are automatically blocked.</p>
+                    </div>
+                    <button type="button" id="cam-toggle-btn" onclick="toggleQrCamera()" class="px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-charcoal-950 font-black text-xs flex items-center gap-1.5 shrink-0 cursor-pointer">
+                        <i class="fa-solid fa-camera"></i>
+                        <span id="cam-btn-label" data-i18n="scan_cam_btn">Scan QR Camera</span>
+                    </button>
+                </div>
+
+                <!-- Camera Viewport -->
+                <div id="qr-cam-box" class="hidden rounded-2xl bg-black border border-gold-400/40 p-3 space-y-2">
+                    <div class="relative aspect-video w-full rounded-xl overflow-hidden bg-charcoal-950 flex items-center justify-center">
+                        <video id="qr-cam-video" class="w-full h-full object-cover" playsinline muted></video>
+                        <canvas id="qr-cam-canvas" class="hidden"></canvas>
+                        <div class="pointer-events-none absolute inset-6 border-2 border-dashed border-gold-400/80 rounded-xl"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-gray-300">
+                        <span id="qr-cam-msg">Point camera at attendee QR pass...</span>
+                        <button type="button" onclick="stopQrCamera()" class="px-2.5 py-1 rounded bg-charcoal-800 text-rose-300 font-bold cursor-pointer">Stop Camera</button>
+                    </div>
+                </div>
+
+                <!-- Manual Search & Check-In Form -->
+                <form onsubmit="handleManualDoorSubmit(event)" class="space-y-3">
+                    <input type="text" id="door-scan-input" placeholder="Scan or type Ticket ID (MP-112158), Booking Code, Name, or Phone..." class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900 border border-white/15 text-sm font-mono text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                    <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-charcoal-950 font-black text-sm transition cursor-pointer">
+                        <i class="fa-solid fa-shield-check mr-1.5"></i>
+                        <span data-i18n="door_verify_btn">Verify &amp; Check In (One-Time)</span>
+                    </button>
+                </form>
+
+                <!-- Quick Test Buttons for MP-112158 -->
+                <div class="p-3 rounded-2xl bg-charcoal-900 border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span class="text-gray-400">Test One-Time Lock:</span>
+                    <button type="button" onclick="processDoorCode('MP-112158')" class="px-3 py-1.5 rounded-lg bg-gold-400/20 hover:bg-gold-400/30 border border-gold-400/40 text-gold-300 font-mono font-bold cursor-pointer">
+                        Scan MP-112158
+                    </button>
+                </div>
+
+                <!-- CRITICAL DOOR VERIFICATION RESULT BANNER (GREEN = FIRST ENTRY, RED = DUPLICATE BLOCKED) -->
+                <div id="door-status-banner" class="hidden rounded-2xl p-4 border-2 transition-all"></div>
+            </div>
+
+            <!-- Right 7 Columns: Bookings Management List -->
+            <div class="lg:col-span-7 rounded-3xl bg-charcoal-800 border border-white/15 p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-black text-white" data-i18n="mgmt_heading">Bookings &amp; Gate Roster</h2>
+                        <p class="text-xs text-gray-400" data-i18n="mgmt_sub">Approve pending payments to issue QR tickets, inspect passes, or check in at door.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button type="button" onclick="setOrgFilter('all')" data-ofilter="all" class="org-ftab px-2.5 py-1.5 rounded-xl text-xs font-bold bg-gold-400 text-charcoal-950 cursor-pointer">All</button>
+                        <button type="button" onclick="setOrgFilter('pending')" data-ofilter="pending" class="org-ftab px-2.5 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-amber-300 cursor-pointer">Pending</button>
+                        <button type="button" onclick="setOrgFilter('approved')" data-ofilter="approved" class="org-ftab px-2.5 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-emerald-300 cursor-pointer">Approved</button>
+                        <button type="button" onclick="setOrgFilter('checked_in')" data-ofilter="checked_in" class="org-ftab px-2.5 py-1.5 rounded-xl text-xs font-bold bg-charcoal-900 text-rose-300 cursor-pointer">Checked In</button>
+                    </div>
+                </div>
+
+                <input type="text" id="org-search-input" oninput="renderOrganizerList()" placeholder="Filter list by Ticket ID, Booking Code, Name, or Phone..." class="w-full px-4 py-2.5 rounded-xl bg-charcoal-900 border border-white/15 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+
+                <div id="organizer-bookings-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1"></div>
+            </div>
+        </section>
+
+        <!-- LIVE SYNC, BACKUP & RESET DEMO DATA PANEL -->
+        <section class="rounded-3xl bg-charcoal-800 border border-white/15 p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-white" data-i18n="sync_heading">Live Sync, JSON Backup &amp; Demo Reset</h3>
+                    <p class="text-xs text-gray-400">Syncs across browser tabs immediately; optionally connect a Firebase Realtime Database URL (preserves one-time check-in locks).</p>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <span id="sync-indicator-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span id="sync-indicator-text" class="font-bold text-emerald-300">Local + BroadcastChannel Ready</span>
+                    <span class="px-2 py-0.5 rounded bg-charcoal-900 font-mono text-[11px] text-gray-300">Queue: <strong id="retry-queue-badge">0</strong></span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                <div class="lg:col-span-6 flex gap-2">
+                    <input type="url" id="firebase-url-input" placeholder="https://your-project-default-rtdb.firebaseio.com" class="flex-1 px-3.5 py-2.5 rounded-xl bg-charcoal-900 border border-white/15 text-xs font-mono text-white placeholder-gray-500 focus:outline-none focus:border-gold-400">
+                    <button type="button" onclick="saveFirebaseUrl()" class="px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-charcoal-950 font-black text-xs cursor-pointer shrink-0">Connect</button>
+                </div>
+                <div class="lg:col-span-6 flex flex-wrap justify-start lg:justify-end gap-2">
+                    <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-700 border border-white/15 text-xs font-bold text-gray-200 cursor-pointer">
+                        <i class="fa-solid fa-download mr-1 text-gold-400"></i>Export JSON
+                    </button>
+                    <label class="px-3.5 py-2.5 rounded-xl bg-charcoal-900 hover:bg-charcoal-700 border border-white/15 text-xs font-bold text-gray-200 cursor-pointer">
+                        <i class="fa-solid fa-upload mr-1 text-gold-400"></i>Import JSON
+                        <input type="file" accept=".json,application/json" onchange="importBackupJson(event)" class="hidden">
+                    </label>
+                    <button type="button" onclick="confirmResetDemoData()" class="px-3.5 py-2.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 border border-rose-400/40 text-xs font-bold text-rose-200 cursor-pointer">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Reset Demo Data
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- E-TICKET MODAL (HIGH-CONTRAST QR + ENTRY STATUS BADGE + PRINT)        -->
+    <!-- ===================================================================== -->
+    <div id="eticket-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="w-full max-w-md my-auto space-y-3">
+            <div id="printable-eticket" class="rounded-3xl bg-charcoal-900 border-2 border-gold-400/45 overflow-hidden shadow-2xl">
+                <!-- Top Header -->
+                <div class="p-5 bg-gradient-to-r from-charcoal-950 via-charcoal-850 to-charcoal-950 border-b border-dashed border-gold-400/35 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-gold-400 block">DJ ERMI — DJ &amp; MUSIC PRODUCER</span>
+                        <h3 class="text-xl font-black text-white tracking-tight mt-0.5">DJ ERMI LIVE NIGHT</h3>
+                        <p id="et-zone-label" class="text-xs font-bold text-gold-300">Main Entrance</p>
+                    </div>
+                    <span id="et-pkg-pill" class="px-3 py-1 rounded-full bg-gold-400 text-charcoal-950 font-black text-[11px] uppercase">REGULAR</span>
+                </div>
+
+                <!-- QR & Entry Status -->
+                <div class="p-6 space-y-4">
+                    <div class="flex flex-col items-center justify-center">
+                        <!-- High-Contrast White Quiet Zone around QR Canvas -->
+                        <div class="p-3.5 bg-white rounded-2xl shadow-lg">
+                            <canvas id="et-qr-canvas" width="180" height="180" class="block"></canvas>
+                        </div>
+                        <span id="et-ticket-id" class="font-mono text-sm font-black tracking-widest text-white mt-2.5">MP-112158</span>
+                        <!-- Entry Status Badge -->
+                        <span id="et-entry-badge" class="mt-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                            READY FOR ENTRY
+                        </span>
+                    </div>
+
+                    <!-- Attendee Details -->
+                    <div class="grid grid-cols-2 gap-3 text-xs bg-charcoal-850 p-4 rounded-2xl border border-white/10">
+                        <div>
+                            <span class="text-[10px] uppercase text-gray-400 block">Attendee / ተሳታፊ</span>
+                            <strong id="et-name" class="text-white text-sm block mt-0.5">—</strong>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] uppercase text-gray-400 block">Guests / ብዛት</span>
+                            <strong id="et-guests" class="text-gold-300 text-sm block mt-0.5">1 Guest</strong>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <span class="text-[10px] uppercase text-gray-400 block">Date &amp; Time</span>
+                            <span class="text-gray-200 font-semibold block mt-0.5">Sat, Dec 19, 2026 • 9:00 PM (3:00 LT)</span>
+                        </div>
+                        <div class="text-right pt-2 border-t border-white/10">
+                            <span class="text-[10px] uppercase text-gray-400 block">Venue / ቦታ</span>
+                            <span class="text-gray-200 font-semibold block mt-0.5">Skyline Lounge, Bole, Addis Ababa</span>
+                        </div>
+                        <div class="pt-2 border-t border-white/10">
+                            <span class="text-[10px] uppercase text-gray-400 block">Payment</span>
+                            <span id="et-payment" class="text-emerald-400 font-bold block mt-0.5">—</span>
+                        </div>
+                        <div class="text-right pt-2 border-t border-white/10">
+                            <span class="text-[10px] uppercase text-gray-400 block">Phone / ስልክ</span>
+                            <span id="et-phone" class="text-gray-200 font-semibold block mt-0.5">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Drink & Mitet Notice -->
+                    <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-400/35 text-[11px] text-rose-100 space-y-1">
+                        <p class="font-bold"><i class="fa-solid fa-ban text-rose-400 mr-1"></i>No Beer (ቢራ) or Jambo (ጃምቦ) on VIP &amp; VVIP (አይቻልም).</p>
+                        <p class="text-amber-200 text-[10px]">Mitet (ሚጥ) Policy: Miteṭ (ሚጥ) service follows venue bar rules. Valid for ONE-TIME door entry only.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 no-print">
+                <button type="button" onclick="window.print()" class="py-3 px-4 rounded-2xl bg-gold-400 hover:bg-gold-300 text-charcoal-950 font-black text-xs sm:text-sm cursor-pointer">
+                    <i class="fa-solid fa-print mr-1.5"></i>Print / Save PDF
+                </button>
+                <button type="button" onclick="closeETicketModal()" class="py-3 px-4 rounded-2xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-white font-bold text-xs sm:text-sm cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SHARE & POSTER QR MODAL                                               -->
+    <!-- ===================================================================== -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-3xl bg-charcoal-800 border border-gold-400/35 p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-base font-black text-white">Share Client Ticket Link &amp; Poster QR</h3>
+                <button type="button" onclick="closeShareModal()" class="w-8 h-8 rounded-full bg-charcoal-900 text-gray-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" id="share-link-input" readonly class="flex-1 px-3.5 py-2.5 rounded-xl bg-charcoal-900 border border-white/15 text-xs font-mono text-white">
+                <button type="button" onclick="copyShareUrl()" class="px-4 py-2.5 rounded-xl bg-gold-400 text-charcoal-950 font-black text-xs cursor-pointer shrink-0">Copy Link</button>
+            </div>
+            <div class="p-5 rounded-2xl bg-charcoal-900 border border-gold-400/25 flex flex-col items-center gap-3">
+                <div class="p-3 bg-white rounded-2xl">
+                    <canvas id="poster-qr-canvas" width="170" height="170" class="block"></canvas>
+                </div>
+                <button type="button" onclick="downloadPosterQrPng()" class="px-4 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-gold-400/35 text-xs font-bold text-gold-300 cursor-pointer">
+                    <i class="fa-solid fa-download mr-1.5"></i>Download Poster QR (PNG)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- IN-APP CONFIRMATION DIALOG (REPLACES window.confirm)                  -->
+    <!-- ===================================================================== -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-charcoal-800 border border-rose-400/40 p-6 space-y-4 shadow-2xl">
+            <h3 id="confirm-modal-title" class="text-base font-black text-white">Confirm Action</h3>
+            <p id="confirm-modal-body" class="text-xs text-gray-300 leading-relaxed"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-charcoal-900 text-gray-300 text-xs font-bold cursor-pointer">Cancel</button>
+                <button type="button" id="confirm-modal-ok-btn" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-black cursor-pointer">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-charcoal-950 py-6 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <p>© 2026 DJ ERMI — DJ &amp; MUSIC PRODUCER. One-Time QR Entry Protected.</p>
+            <p>Regular (500) • VIP (2,500) • VVIP (10,000) • Ticket with DJ (5,000 ETB)</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- APPLICATION JAVASCRIPT                                                -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_BOOKINGS = 'dj_ermi_bookings_v4';
+        const STORAGE_LOGO = 'dj_ermi_logo_v4';
+        const STORAGE_PLANNER = 'dj_ermi_planner_v4';
+        const STORAGE_FB_URL = 'dj_ermi_fb_url_v4';
+        const STORAGE_QUEUE = 'dj_ermi_retry_queue_v4';
+        const BC_NAME = 'dj_ermi_sync_channel_v4';
+
+        // Safe storage wrapper with in-memory fallback for sandboxed iframes
+        const memFallback = new Map();
+        const store = {
+            get(k) {
+                try { return window.localStorage.getItem(k); }
+                catch { return memFallback.has(k) ? memFallback.get(k) : null; }
+            },
+            set(k, v) {
+                const s = String(v);
+                memFallback.set(k, s);
+                try { window.localStorage.setItem(k, s); } catch {}
+            },
+            remove(k) {
+                memFallback.delete(k);
+                try { window.localStorage.removeItem(k); } catch {}
+            }
+        };
+
+        const PACKAGES = [
+            {
+                id: 'regular',
+                group: 'standard',
+                nameEn: 'Regular Ticket',
+                nameAm: 'መደበኛ ትኬት (Regular)',
+                price: 500,
+                zoneEn: 'Main Entrance',
+                zoneAm: 'ዋና መግቢያ',
+                badge: 'REGULAR',
+                badgeClass: 'bg-white/15 text-white border border-white/25',
+                descEn: 'Main Entrance, standard dancefloor entry.',
+                descAm: 'ዋና መግቢያ እና መደበኛ የዳንስ ወለል መግቢያ።'
+            },
+            {
+                id: 'vip',
+                group: 'standard',
+                nameEn: 'VIP Ticket',
+                nameAm: 'ቪአይፒ ትኬት (VIP)',
+                price: 2500,
+                zoneEn: 'VIP Lounge Access',
+                zoneAm: 'የVIP ላውንጅ መግቢያ',
+                badge: 'VIP',
+                badgeClass: 'bg-sky-500/20 text-sky-300 border border-sky-400/40',
+                descEn: 'VIP Lounge access; NO Beer (ቢራ) or Jambo (ጃምቦ).',
+                descAm: 'የVIP ላውንጅ መግቢያ፤ ቢራ እና ጃምቦ አይቻልም።'
+            },
+            {
+                id: 'vvip',
+                group: 'exclusive',
+                nameEn: 'VVIP Ticket',
+                nameAm: 'ቪቪአይፒ ትኬት (VVIP)',
+                price: 10000,
+                zoneEn: 'VVIP Table & Front Stage',
+                zoneAm: 'VVIP ጠረጴዛ እና ፊት መድረክ',
+                badge: 'VVIP',
+                badgeClass: 'bg-gold-400 text-charcoal-950 font-black',
+                descEn: 'VVIP Table & Front Stage; NO Beer (ቢራ) or Jambo (ጃምቦ).',
+                descAm: 'VVIP ጠረጴዛ እና ፊት መድረክ፤ ቢራ እና ጃምቦ አይቻልም።'
+            },
+            {
+                id: 'dj',
+                group: 'exclusive',
+                nameEn: 'Ticket with DJ',
+                nameAm: 'ትኬት ከDJ ERMI ጋር',
+                price: 5000,
+                zoneEn: 'Backstage / DJ Booth Meet & Photo Pass',
+                zoneAm: 'የDJ Booth እና Backstage መግቢያ',
+                badge: 'WITH DJ',
+                badgeClass: 'bg-fuchsia-500/25 text-fuchsia-200 border border-fuchsia-400/40',
+                descEn: 'Backstage / DJ Booth Meet & Photo Pass with DJ ERMI.',
+                descAm: 'ከDJ ERMI ጋር የDJ Booth እና Backstage ፎቶ መግቢያ።'
+            }
+        ];
+
+        const DEFAULT_BOOKINGS = [
+            {
+                bookingCode: 'BK-112158',
+                ticketId: 'MP-112158',
+                name: 'Ermias negestat',
+                phone: '0903750482',
+                packageId: 'regular',
+                packageName: 'Regular Ticket',
+                guests: 1,
+                totalEtb: 500,
+                paymentMethod: 'CBE',
+                txRef: 'FT263370112',
+                notes: 'Ready for first scan & duplicate block test',
+                status: 'approved',
+                checkedInAt: null,
+                createdAt: Date.now() - 300000
+            },
+            {
+                bookingCode: 'BK-482910',
+                ticketId: 'TK-482910',
+                name: 'Selamawit Tadesse',
+                phone: '0911223344',
+                packageId: 'vip',
+                packageName: 'VIP Ticket',
+                guests: 2,
+                totalEtb: 5000,
+                paymentMethod: 'Telebirr',
+                txRef: 'TB99284102',
+                notes: 'VIP Lounge',
+                status: 'approved',
+                checkedInAt: null,
+                createdAt: Date.now() - 200000
+            },
+            {
+                bookingCode: 'BK-519034',
+                ticketId: null,
+                name: 'Dawit Bekele',
+                phone: '0922334455',
+                packageId: 'vvip',
+                packageName: 'VVIP Ticket',
+                guests: 4,
+                totalEtb: 40000,
+                paymentMethod: 'CBE',
+                txRef: 'FT263379012',
+                notes: 'Front stage table',
+                status: 'pending',
+                checkedInAt: null,
+                createdAt: Date.now() - 100000
+            }
+        ];
+
+        const DEFAULT_PLANNER = {
+            tasks: [
+                { id: 'p1', text: 'Verify Telebirr (0962403931) & CBE (1000607809783) payment alerts', done: true },
+                { id: 'p2', text: 'Test One-Time QR Entry Lock at gate scanner before doors open', done: true },
+                { id: 'p3', text: 'Brief VIP & VVIP bar staff: NO Beer (ቢራ) or Jambo (ጃምቦ)', done: false },
+                { id: 'p4', text: 'Confirm Mitet (ሚጥ) bar guidelines & DJ ERMI booth soundcheck', done: false }
+            ],
+            timetable: [
+                { time: '8:30 PM', title: 'Gate QR Scanner & Security Check' },
+                { time: '9:00 PM', title: 'Doors Open — Skyline Lounge, Bole' },
+                { time: '11:30 PM', title: 'DJ ERMI — DJ & MUSIC PRODUCER Peak Set' },
+                { time: '1:30 AM', title: 'Backstage / DJ Booth Meet & Photo Pass Session' }
+            ]
+        };
+
+        const I18N = {
+            en: {
+                updated_pill: 'UPDATED • የቅርብ ጊዜ ለውጦች',
+                share_qr_btn: 'Share & QR',
+                nav_guest: 'Guest Ticket',
+                nav_organizer: 'Organizer & Door',
+                banner_title: 'One-Time QR Entry Lock, VIP/VVIP Beverage Rules & Mitet Policy',
+                hide_btn: 'Hide',
+                b1_tag: '1. One-Time QR Entry Protection',
+                b1_desc: 'Each approved ticket (e.g. MP-112158) can enter ONLY ONCE. Re-scanning or clicking Check-In again is blocked immediately.',
+                b2_tag: '2. VIP & VVIP Beverage Restriction',
+                b2_desc: 'No Beer (ቢራ) or Jambo (ጃምቦ) on VIP & VVIP (አይቻልም).',
+                b3_tag: '3. Mitet (ሚጥ) Policy & Payment',
+                b3_desc: 'Mitet (ሚጥ) service follows venue bar rules. Pay via Telebirr (0962403931) or CBE (1000607809783).',
+                hero_pill: 'Official Online Ticketing • ኦንላይን ትኬት መቁረጫ',
+                hero_sub: 'DJ ERMI — DJ & MUSIC PRODUCER live in Addis Ababa. Book your pass online, pay via Telebirr or CBE, and receive a one-time scannable QR E-Ticket.',
+                date_label: 'Date & Time / ቀን እና ሰዓት',
+                venue_label: 'Venue / ቦታ',
+                policy_beer: 'No Beer (ቢራ) or Jambo (ጃምቦ) on VIP & VVIP (አይቻልም).',
+                policy_mitet: 'Mitet (ሚጥ) Policy: Miteṭ (ሚጥ) service follows venue bar rules; Beer (ቢራ) and Jambo (ጃምቦ) are NOT allowed on VIP & VVIP.',
+                logo_hint: 'Upload a custom brand emblem or reset to the default gold crest.',
+                upload_logo: 'Upload Logo',
+                reset_logo: 'Reset',
+                pkg_heading: '1. Select Ticket Package (ETB)',
+                pkg_sub: 'Filter by tier or view the side-by-side comparison table.',
+                tab_all: 'All (4)',
+                tab_std: 'Regular & VIP',
+                tab_exc: 'VVIP & With DJ',
+                compare_btn: 'Compare',
+                lookup_heading: 'Check Approval Status & Get E-Ticket',
+                lookup_sub: 'Search by Ticket ID (e.g. MP-112158, TK-482910), Booking Code (BK-519034), or Phone.',
+                lookup_btn: 'Get E-Ticket',
+                book_heading: '2. Pay & Book Your Ticket',
+                book_sub: 'Transfer to Telebirr or CBE below, then submit your Transaction ID.',
+                f_name: 'Full Name / ሙሉ ስም *',
+                f_phone: 'Phone Number / ስልክ *',
+                f_guests: 'Guests / ብዛት',
+                f_pkg: 'Package / ፓኬጅ',
+                f_method: 'Payment Method',
+                f_tx: 'Transaction ID *',
+                f_notes: 'Notes (Optional) / ማስታወሻ',
+                f_ack: 'I confirm No Beer (ቢራ) or Jambo (ጃምቦ) on VIP & VVIP, Mitet (ሚጥ) bar rules apply, and my QR ticket is valid for ONE-TIME entry only.',
+                total_lbl: 'Total Amount',
+                submit_bk_btn: 'Submit Booking Request',
+                planner_title: 'Premium Event Planner / የፕሪሚየም ዝግጅት እቅድ',
+                checklist_lbl: 'Event Readiness Checklist',
+                timetable_lbl: 'Run-of-Show Timetable',
+                stat_total: 'Total Bookings',
+                stat_pending: 'Pending Approval',
+                stat_approved: 'Approved Ready',
+                stat_used: 'Checked In (Used)',
+                stat_rev: 'Revenue (ETB)',
+                door_kicker: 'ONE-TIME ENTRY LOCK ACTIVE',
+                door_heading: 'Door QR & ID Check-In',
+                door_sub: 'Scan QR code or enter Ticket ID / Booking Code. Duplicate scans are automatically blocked.',
+                scan_cam_btn: 'Scan QR Camera',
+                door_verify_btn: 'Verify & Check In (One-Time)',
+                mgmt_heading: 'Bookings & Gate Roster',
+                mgmt_sub: 'Approve pending payments to issue QR tickets, inspect passes, or check in at door.',
+                sync_heading: 'Live Sync, JSON Backup & Demo Reset'
+            },
+            am: {
+                updated_pill: 'UPDATED • የቅርብ ጊዜ ለውጦች',
+                share_qr_btn: 'ሊንክ እና QR',
+                nav_guest: 'የታዳሚ ትኬት',
+                nav_organizer: 'የአዘጋጅ እና የበር',
+                banner_title: 'አንድ ጊዜ ብቻ መግቢያ QR፣ የVIP/VVIP መጠጥ ህግ እና የሚጥ ደንብ',
+                hide_btn: 'ደብቅ',
+                b1_tag: '1. ድጋሚ እንዳይገባ የተጠበቀ QR',
+                b1_desc: 'እያንዳንዱ የጸደቀ ትኬት (ለምሳሌ MP-112158) አንድ ጊዜ ብቻ ያስገባል። ድጋሚ ሲቃኝ ወይም Check-In ሲነካ ወዲያውኑ ይከለክላል።',
+                b2_tag: '2. የVIP እና VVIP የመጠጥ ገደብ',
+                b2_desc: 'በVIP እና VVIP ላይ ቢራ እና ጃምቦ አይቻልም።',
+                b3_tag: '3. የሚጥ (Mitet) ደንብ እና ክፍያ',
+                b3_desc: 'የሚጥ (Mitet) አገልግሎት እንደ ባር ደንቡ ይሆናል። በTelebirr (0962403931) ወይም CBE (1000607809783) ይክፈሉ።',
+                hero_pill: 'ኦንላይን ትኬት መቁረጫ • Official Online Ticketing',
+                hero_sub: 'DJ ERMI — DJ & MUSIC PRODUCER በአዲስ አበባ። በኦንላይን ትኬት ይቁረጡ፣ በTelebirr ወይም CBE ይክፈሉ እና አንድ ጊዜ ብቻ የሚያስገባ QR ትኬት ይውሰዱ።',
+                date_label: 'ቀን እና ሰዓት',
+                venue_label: 'ቦታ',
+                policy_beer: 'በVIP እና VVIP ላይ ቢራ እና ጃምቦ አይቻልም።',
+                policy_mitet: 'የሚጥ (Mitet) ደንብ፡ የሚጥ አገልግሎት እንደ ባር ደንቡ ይሆናል፤ በVIP እና VVIP ላይ ቢራ እና ጃምቦ አይቻልም።',
+                logo_hint: 'የራስዎን አርማ ይጫኑ ወይም ወደ መሰረታዊው ወርቃማ አርማ ይመልሱ።',
+                upload_logo: 'አርማ ጫን',
+                reset_logo: 'መልስ',
+                pkg_heading: '1. የትኬት ፓኬጅ ይምረጡ (ETB)',
+                pkg_sub: 'ፓኬጆችን ይምረጡ ወይም ልዩነታቸውን ያነጻጽሩ።',
+                tab_all: 'ሁሉም (4)',
+                tab_std: 'Regular እና VIP',
+                tab_exc: 'VVIP እና ከDJ ጋር',
+                compare_btn: 'ልዩነት እይ',
+                lookup_heading: 'የክፍያ ሁኔታ ይዩ እና QR ትኬት ይውሰዱ',
+                lookup_sub: 'በTicket ID (MP-112158፣ TK-482910)፣ Booking Code (BK-519034) ወይም ስልክ ይፈልጉ።',
+                lookup_btn: 'ትኬት አሳይ',
+                book_heading: '2. ክፍያ ይፈጽሙ እና ትኬት ይያዙ',
+                book_sub: 'ወደ Telebirr ወይም CBE ካስተላለፉ በኋላ Transaction ID ያስገቡ።',
+                f_name: 'ሙሉ ስም *',
+                f_phone: 'ስልክ ቁጥር *',
+                f_guests: 'የታዳሚ ብዛት',
+                f_pkg: 'ፓኬጅ',
+                f_method: 'የክፍያ መንገድ',
+                f_tx: 'Transaction ID *',
+                f_notes: 'ማስታወሻ (አማራጭ)',
+                f_ack: 'VIP እና VVIP ላይ ቢራ እና ጃምቦ እንደማይቻል፣ የሚጥ ደንብ እንደሚሰራ እና QR ትኬቴ አንድ ጊዜ ብቻ እንደሚያስገባ አረጋግጣለሁ።',
+                total_lbl: 'ጠቅላላ ክፍያ',
+                submit_bk_btn: 'የትኬት ጥያቄ ላክ',
+                planner_title: 'የፕሪሚየም ዝግጅት እቅድ (Premium Event Planner)',
+                checklist_lbl: 'የዝግጅት ዝግጁነት ቼክሊስት',
+                timetable_lbl: 'የፕሮግራም ሰዓት ዝርዝር',
+                stat_total: 'ጠቅላላ ቡኪንግ',
+                stat_pending: 'በመጠባበቅ ላይ',
+                stat_approved: 'የጸደቁ (ዝግጁ)',
+                stat_used: 'የገቡ (Used)',
+                stat_rev: 'ጠቅላላ ገቢ (ETB)',
+                door_kicker: 'አንድ ጊዜ ብቻ መግቢያ ጥበቃ በርቷል',
+                door_heading: 'የበር QR እና ID መፈተሻ',
+                door_sub: 'QR ኮድ ይቃኙ ወይም Ticket ID ያስገቡ። የገባ ትኬት ድጋሚ በፍጹም አያስገባም።',
+                scan_cam_btn: 'QR ካሜራ ክፈት',
+                door_verify_btn: 'አረጋግጥ እና አስገባ (1 ጊዜ)',
+                mgmt_heading: 'የቡኪንግ እና የበር ዝርዝር',
+                mgmt_sub: 'ክፍያዎችን ያጽድቁ፣ QR ትኬት ይመልከቱ ወይም በር ላይ Check In ያድርጉ።',
+                sync_heading: 'Live Sync፣ ባካፕ እና ዳታ መመለሻ'
+            }
+        };
+
+        // ---------------------------------------------------------------------
+        // APPLICATION STATE
+        // ---------------------------------------------------------------------
+        let lang = 'en';
+        let selectedPkgId = 'regular';
+        let pkgFilter = 'all';
+        let orgStatusFilter = 'all';
+        let bookings = loadInitialBookings();
+        let planner = loadInitialPlanner();
+        let fbUrl = (store.get(STORAGE_FB_URL) || '').trim().replace(/\/+$/, '');
+        let retryQueue = loadRetryQueue();
+        let lastLookupQuery = '';
+
+        // Camera state
+        let activeStream = null;
+        let scanFrameId = null;
+
+        // BroadcastChannel for instant multi-tab sync
+        let bc = null;
+        try {
+            if ('BroadcastChannel' in window) {
+                bc = new BroadcastChannel(BC_NAME);
+                bc.onmessage = (ev) => {
+                    if (!ev || !ev.data) return;
+                    if (ev.data.type === 'SYNC_BOOKINGS' && Array.isArray(ev.data.bookings)) {
+                        bookings = mergeBookingsPreservingCheckIn(bookings, ev.data.bookings);
+                        persistBookings(false);
+                        refreshAllViews();
+                    }
+                };
+            }
+        } catch {}
+
+        // CRITICAL MERGE RULE: Once checkedInAt is set on a ticket, remote/tab sync NEVER overwrites it back to null!
+        function mergeBookingsPreservingCheckIn(localArr, incomingArr) {
+            const localMap = new Map(localArr.map(b => [b.bookingCode, b]));
+            const mergedMap = new Map();
+
+            for (const inc of incomingArr) {
+                if (!inc || !inc.bookingCode) continue;
+                const loc = localMap.get(inc.bookingCode);
+                if (loc && loc.checkedInAt && !inc.checkedInAt) {
+                    mergedMap.set(inc.bookingCode, { ...inc, checkedInAt: loc.checkedInAt, status: 'approved', ticketId: loc.ticketId || inc.ticketId });
+                } else {
+                    mergedMap.set(inc.bookingCode, inc);
+                }
+            }
+            for (const [code, loc] of localMap.entries()) {
+                if (!mergedMap.has(code)) mergedMap.set(code, loc);
+            }
+            return Array.from(mergedMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        function loadInitialBookings() {
+            try {
+                const raw = store.get(STORAGE_BOOKINGS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch {}
+            const fresh = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+            store.set(STORAGE_BOOKINGS, JSON.stringify(fresh));
+            return fresh;
+        }
+
+        function persistBookings(broadcast = true) {
+            store.set(STORAGE_BOOKINGS, JSON.stringify(bookings));
+            if (broadcast && bc) {
+                try { bc.postMessage({ type: 'SYNC_BOOKINGS', bookings }); } catch {}
+            }
+        }
+
+        function loadInitialPlanner() {
+            try {
+                const raw = store.get(STORAGE_PLANNER);
+                if (raw) {
+                    const p = JSON.parse(raw);
+                    if (p && Array.isArray(p.tasks) && Array.isArray(p.timetable)) return p;
+                }
+            } catch {}
+            return JSON.parse(JSON.stringify(DEFAULT_PLANNER));
+        }
+
+        function persistPlanner() {
+            store.set(STORAGE_PLANNER, JSON.stringify(planner));
+        }
+
+        function loadRetryQueue() {
+            try {
+                const raw = store.get(STORAGE_QUEUE);
+                const arr = raw ? JSON.parse(raw) : [];
+                return Array.isArray(arr) ? arr : [];
+            } catch { return []; }
+        }
+
+        function persistRetryQueue() {
+            store.set(STORAGE_QUEUE, JSON.stringify(retryQueue));
+            const el = document.getElementById('retry-queue-badge');
+            if (el) el.textContent = String(retryQueue.length);
+        }
+
+        // ---------------------------------------------------------------------
+        // CUSTOM LOGO UPLOAD & RESET
+        // ---------------------------------------------------------------------
+        function applySavedLogo() {
+            const saved = store.get(STORAGE_LOGO);
+            const hSvg = document.getElementById('default-brand-svg');
+            const hImg = document.getElementById('custom-brand-img');
+            const heroSvg = document.getElementById('hero-brand-svg');
+            const heroImg = document.getElementById('hero-brand-img');
+
+            if (saved) {
+                hSvg.classList.add('hidden');
+                hImg.src = saved;
+                hImg.classList.remove('hidden');
+                heroSvg.classList.add('hidden');
+                heroImg.src = saved;
+                heroImg.classList.remove('hidden');
+            } else {
+                hImg.classList.add('hidden');
+                hSvg.classList.remove('hidden');
+                heroImg.classList.add('hidden');
+                heroSvg.classList.remove('hidden');
+            }
+        }
+
+        function handleLogoUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const c = document.createElement('canvas');
+                    const max = 400;
+                    let w = img.width, h = img.height;
+                    if (w > max || h > max) {
+                        if (w > h) { h = Math.round((h * max) / w); w = max; }
+                        else { w = Math.round((w * max) / h); h = max; }
+                    }
+                    c.width = w; c.height = h;
+                    c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    store.set(STORAGE_LOGO, c.toDataURL('image/jpeg', 0.85));
+                    applySavedLogo();
+                    toast('Custom DJ ERMI logo saved!', 'success');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetLogo() {
+            store.remove(STORAGE_LOGO);
+            applySavedLogo();
+            toast('Restored default DJ ERMI emblem.', 'info');
+        }
+
+        // ---------------------------------------------------------------------
+        // GUEST VIEW: PACKAGES, BOOKING & LOOKUP
+        // ---------------------------------------------------------------------
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            const visible = PACKAGES.filter(p => pkgFilter === 'all' || p.group === pkgFilter);
+
+            grid.innerHTML = visible.map(p => {
+                const isSel = p.id === selectedPkgId;
+                const title = lang === 'am' ? p.nameAm : p.nameEn;
+                const desc = lang === 'am' ? p.descAm : p.descEn;
+                return `
+                    <div onclick="choosePackage('${p.id}')" class="rounded-3xl p-5 border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                        isSel
+                            ? 'bg-charcoal-800 border-gold-400 shadow-lg ring-1 ring-gold-400/50'
+                            : 'bg-charcoal-850/90 hover:bg-charcoal-800 border-white/10'
+                    }">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${p.badgeClass}">${p.badge}</span>
+                                <span class="text-lg sm:text-xl font-black text-white">${p.price.toLocaleString()} <span class="text-xs font-semibold text-gray-400">ETB</span></span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-white">${title}</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed">${desc}</p>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-gold-300 font-semibold">${lang === 'am' ? p.zoneAm : p.zoneEn}</span>
+                            <span class="font-bold ${isSel ? 'text-gold-400' : 'text-gray-500'}">${isSel ? '✓ Selected' : 'Select'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function choosePackage(id) {
+            selectedPkgId = id;
+            const sel = document.getElementById('bk-package');
+            if (sel) sel.value = id;
+            renderPackages();
+            updateBookingTotal();
+        }
+
+        function selectPackageFromDropdown(id) {
+            selectedPkgId = id;
+            renderPackages();
+            updateBookingTotal();
+        }
+
+        function filterPkgTab(tab) {
+            pkgFilter = tab;
+            document.querySelectorAll('.pkg-tab').forEach(btn => {
+                const active = btn.dataset.ptab === tab;
+                btn.classList.toggle('bg-gold-400', active);
+                btn.classList.toggle('text-charcoal-950', active);
+                btn.classList.toggle('text-gray-300', !active);
+            });
+            renderPackages();
+        }
+
+        function toggleCompareTable() {
+            document.getElementById('compare-table-box').classList.toggle('hidden');
+        }
+
+        function toggleUpdatedBanner() {
+            document.getElementById('updated-banner').classList.toggle('hidden');
+        }
+
+        function updateBookingTotal() {
+            const pkg = PACKAGES.find(p => p.id === selectedPkgId) || PACKAGES[0];
+            const guests = Math.max(1, parseInt(document.getElementById('bk-guests').value, 10) || 1);
+            const total = pkg.price * guests;
+            document.getElementById('bk-total-display').textContent = `${total.toLocaleString()} ETB`;
+        }
+
+        async function submitGuestBooking(e) {
+            e.preventDefault();
+            const name = document.getElementById('bk-name').value.trim();
+            const phone = document.getElementById('bk-phone').value.trim();
+            const guests = Math.max(1, parseInt(document.getElementById('bk-guests').value, 10) || 1);
+            const packageId = document.getElementById('bk-package').value;
+            const paymentMethod = document.getElementById('bk-method').value;
+            const txRef = document.getElementById('bk-txref').value.trim().toUpperCase();
+            const notes = document.getElementById('bk-notes').value.trim();
+
+            if (!name || !phone || !txRef) {
+                toast('Please fill Name, Phone, and Transaction ID.', 'error');
+                return;
+            }
+
+            const pkg = PACKAGES.find(p => p.id === packageId) || PACKAGES[0];
+            const codeNum = Math.floor(100000 + Math.random() * 900000);
+            const booking = {
+                bookingCode: `BK-${codeNum}`,
+                ticketId: null,
+                name,
+                phone,
+                packageId: pkg.id,
+                packageName: pkg.nameEn,
+                guests,
+                totalEtb: pkg.price * guests,
+                paymentMethod,
+                txRef,
+                notes,
+                status: 'pending',
+                checkedInAt: null,
+                createdAt: Date.now()
+            };
+
+            bookings.unshift(booking);
+            await saveAndSyncBooking(booking);
+
+            document.getElementById('booking-form').reset();
+            selectedPkgId = 'regular';
+            renderPackages();
+            updateBookingTotal();
+
+            const banner = document.getElementById('bk-submitted-banner');
+            banner.classList.remove('hidden');
+            banner.innerHTML = `
+                <p class="font-black text-amber-300">Booking Submitted! Code: <span class="font-mono text-white">${booking.bookingCode}</span></p>
+                <p class="text-gray-200">Once approved by Organizer, search <span class="font-mono text-gold-300">${booking.bookingCode}</span> or <span class="font-mono text-gold-300">${escapeHtml(phone)}</span> above to open your one-time QR E-Ticket.</p>
+            `;
+
+            quickLookup(booking.bookingCode);
+            toast(`Booking ${booking.bookingCode} submitted for approval!`, 'success');
+        }
+
+        function handleGuestLookup(e) {
+            e.preventDefault();
+            const q = document.getElementById('lookup-query-input').value.trim();
+            if (!q) {
+                toast('Enter a Ticket ID, Booking Code, or Phone number.', 'error');
+                return;
+            }
+            quickLookup(q);
+        }
+
+        function quickLookup(query) {
+            document.getElementById('lookup-query-input').value = query;
+            lastLookupQuery = query;
+            const norm = query.trim().toUpperCase();
+            const normDigits = norm.replace(/\s+/g, '');
+
+            const matches = bookings.filter(b =>
+                b.bookingCode.toUpperCase() === norm ||
+                (b.ticketId && b.ticketId.toUpperCase() === norm) ||
+                b.phone.replace(/\s+/g, '').includes(normDigits)
+            );
+
+            const area = document.getElementById('lookup-results-area');
+            if (matches.length === 0) {
+                area.innerHTML = `<div class="p-3.5 rounded-2xl bg-rose-950/35 border border-rose-400/30 text-xs text-rose-200">No booking or ticket found for "${escapeHtml(query)}".</div>`;
+                return;
+            }
+
+            area.innerHTML = matches.map(b => {
+                if (b.status === 'approved') {
+                    const isUsed = Boolean(b.checkedInAt);
+                    return `
+                        <div class="p-4 rounded-2xl ${isUsed ? 'bg-rose-950/35 border-rose-400/40' : 'bg-emerald-950/30 border-emerald-400/40'} border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-black text-gold-300">${b.ticketId}</span>
+                                    ${isUsed
+                                        ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-500 text-white uppercase">ALREADY CHECKED IN • ገብቷል (${escapeHtml(b.checkedInAt)})</span>`
+                                        : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-400 text-charcoal-950 uppercase">READY FOR ENTRY</span>`
+                                    }
+                                </div>
+                                <p class="text-sm font-extrabold text-white">${escapeHtml(b.name)} • ${escapeHtml(b.packageName)} (${b.guests} Guest${b.guests > 1 ? 's' : ''})</p>
+                                <p class="text-xs text-gray-400">Booking: ${b.bookingCode} • Paid via ${escapeHtml(b.paymentMethod)} (${b.totalEtb.toLocaleString()} ETB)</p>
+                            </div>
+                            <button type="button" onclick="openETicketModal('${b.bookingCode}')" class="px-4 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-charcoal-950 font-black text-xs cursor-pointer shrink-0">
+                                <i class="fa-solid fa-qrcode mr-1"></i>Open QR Pass
+                            </button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl bg-amber-950/30 border border-amber-400/35 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-charcoal-950 uppercase">PENDING APPROVAL</span>
+                            <p class="text-sm font-bold text-white mt-1">${escapeHtml(b.name)} • ${escapeHtml(b.packageName)} (×${b.guests})</p>
+                            <p class="text-xs text-gray-400 font-mono">Code: ${b.bookingCode} • TxRef: ${escapeHtml(b.txRef)}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ---------------------------------------------------------------------
+        // HIGH-CONTRAST QR RENDERING (QRious + DETERMINISTIC MATRIX FALLBACK)
+        // ---------------------------------------------------------------------
+        function drawHighContrastQr(canvas, payload, size = 180) {
+            if (!canvas) return;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+
+            if (typeof QRious === 'function') {
+                try {
+                    new QRious({
+                        element: canvas,
+                        value: payload,
+                        size: size,
+                        background: '#ffffff',
+                        foreground: '#090a0d',
+                        level: 'M'
+                    });
+                    return;
+                } catch {}
+            }
+
+            // Deterministic crisp fallback pattern if CDN is blocked offline
+            const modules = 25;
+            const cell = Math.floor(size / modules);
+            const offset = Math.floor((size - cell * modules) / 2);
+            ctx.fillStyle = '#090a0d';
+
+            const drawFinder = (gx, gy) => {
+                ctx.fillRect(offset + gx * cell, offset + gy * cell, 7 * cell, 7 * cell);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(offset + (gx + 1) * cell, offset + (gy + 1) * cell, 5 * cell, 5 * cell);
+                ctx.fillStyle = '#090a0d';
+                ctx.fillRect(offset + (gx + 2) * cell, offset + (gy + 2) * cell, 3 * cell, 3 * cell);
+            };
+            drawFinder(0, 0);
+            drawFinder(modules - 7, 0);
+            drawFinder(0, modules - 7);
+
+            let hash = 2166136261;
+            for (let i = 0; i < payload.length; i++) {
+                hash ^= payload.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            for (let y = 0; y < modules; y++) {
+                for (let x = 0; x < modules; x++) {
+                    const inFinder = (x < 8 && y < 8) || (x >= modules - 8 && y < 8) || (x < 8 && y >= modules - 8);
+                    if (inFinder) continue;
+                    const bit = ((hash >>> ((x + y * 3) % 31)) ^ (x * 7 + y * 13)) & 1;
+                    if (bit) ctx.fillRect(offset + x * cell, offset + y * cell, cell, cell);
+                }
+            }
+        }
+
+        function openETicketModal(bookingCode) {
+            const b = bookings.find(item => item.bookingCode === bookingCode && item.status === 'approved');
+            if (!b) return;
+            const pkg = PACKAGES.find(p => p.id === b.packageId) || PACKAGES[0];
+
+            document.getElementById('et-zone-label').textContent = lang === 'am' ? pkg.zoneAm : pkg.zoneEn;
+            document.getElementById('et-pkg-pill').textContent = pkg.badge;
+            document.getElementById('et-ticket-id').textContent = b.ticketId;
+            document.getElementById('et-name').textContent = b.name;
+            document.getElementById('et-guests').textContent = `${b.guests} ${b.guests > 1 ? 'Guests' : 'Guest'}`;
+            document.getElementById('et-payment').textContent = `${b.paymentMethod} (${b.totalEtb.toLocaleString()} ETB)`;
+            document.getElementById('et-phone').textContent = b.phone;
+
+            const badge = document.getElementById('et-entry-badge');
+            if (b.checkedInAt) {
+                badge.className = 'mt-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-rose-500 text-white';
+                badge.textContent = `ALREADY CHECKED IN • ገብቷል (${b.checkedInAt})`;
+            } else {
+                badge.className = 'mt-2 px-3.5 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
+                badge.textContent = 'READY FOR ENTRY';
+            }
+
+            const qrPayload = JSON.stringify({
+                ticketId: b.ticketId,
+                bookingCode: b.bookingCode,
+                name: b.name,
+                pkg: b.packageName,
+                guests: b.guests
+            });
+            drawHighContrastQr(document.getElementById('et-qr-canvas'), qrPayload, 180);
+
+            const modal = document.getElementById('eticket-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeETicketModal() {
+            const modal = document.getElementById('eticket-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ---------------------------------------------------------------------
+        // ORGANIZER & DOOR CHECK-IN + CRITICAL ONE-TIME ENTRY LOCK
+        // ---------------------------------------------------------------------
+        function switchView(view) {
+            stopQrCamera();
+            const gView = document.getElementById('view-guest');
+            const oView = document.getElementById('view-organizer');
+            const gBtn = document.getElementById('tab-btn-guest');
+            const oBtn = document.getElementById('tab-btn-organizer');
+
+            if (view === 'organizer') {
+                gView.classList.add('hidden');
+                oView.classList.remove('hidden');
+                oBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gold-400 text-charcoal-950 transition flex items-center gap-1.5 cursor-pointer';
+                gBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition cursor-pointer';
+                refreshOrganizerStats();
+                renderOrganizerList();
+            } else {
+                oView.classList.add('hidden');
+                gView.classList.remove('hidden');
+                gBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gold-400 text-charcoal-950 transition cursor-pointer';
+                oBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-gray-300 hover:text-white transition flex items-center gap-1.5 cursor-pointer';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function refreshOrganizerStats() {
+            const total = bookings.length;
+            const pending = bookings.filter(b => b.status === 'pending').length;
+            const approvedReady = bookings.filter(b => b.status === 'approved' && !b.checkedInAt).length;
+            const used = bookings.filter(b => b.status === 'approved' && Boolean(b.checkedInAt)).length;
+            const revenue = bookings.filter(b => b.status === 'approved').reduce((acc, b) => acc + (Number(b.totalEtb) || 0), 0);
+
+            document.getElementById('nav-pending-count').textContent = String(pending);
+            document.getElementById('stat-total').textContent = String(total);
+            document.getElementById('stat-pending').textContent = String(pending);
+            document.getElementById('stat-approved').textContent = String(approvedReady);
+            document.getElementById('stat-used').textContent = String(used);
+            document.getElementById('stat-revenue').textContent = `${revenue.toLocaleString()} ETB`;
+        }
+
+        function extractScanIdentifier(raw) {
+            const s = String(raw || '').trim();
+            if (!s) return '';
+            try {
+                const parsed = JSON.parse(s);
+                if (parsed && parsed.ticketId) return String(parsed.ticketId).trim();
+                if (parsed && parsed.bookingCode) return String(parsed.bookingCode).trim();
+            } catch {}
+            return s;
+        }
+
+        function handleManualDoorSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById('door-scan-input').value.trim();
+            if (!val) {
+                toast('Enter a Ticket ID, Booking Code, Name, or Phone.', 'error');
+                return;
+            }
+            processDoorCode(val);
+        }
+
+        // CRITICAL ONE-TIME ENTRY LOCK FUNCTION
+        async function processDoorCode(rawInput) {
+            const code = extractScanIdentifier(rawInput);
+            const norm = code.toUpperCase();
+            const normPhone = norm.replace(/\s+/g, '');
+            const banner = document.getElementById('door-status-banner');
+            banner.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-400', 'bg-rose-950/80', 'border-rose-500', 'bg-amber-950/60', 'border-amber-400');
+
+            // Find matching booking by Ticket ID, Booking Code, Phone, or Exact/Partial Name
+            const match = bookings.find(b =>
+                (b.ticketId && b.ticketId.toUpperCase() === norm) ||
+                b.bookingCode.toUpperCase() === norm ||
+                b.phone.replace(/\s+/g, '') === normPhone ||
+                b.name.toUpperCase() === norm
+            ) || bookings.find(b => b.name.toUpperCase().includes(norm) && norm.length >= 3);
+
+            if (!match) {
+                banner.classList.add('bg-rose-950/80', 'border-rose-500');
+                banner.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-xmark text-rose-400 text-2xl mt-0.5"></i>
+                        <div>
+                            <p class="text-sm font-black text-rose-200 uppercase">INVALID TICKET — NOT FOUND</p>
+                            <p class="text-xs text-rose-100 mt-0.5">No ticket or booking matches <span class="font-mono font-bold">${escapeHtml(code)}</span>.</p>
+                        </div>
+                    </div>
+                `;
+                toast('Ticket not found!', 'error');
+                return;
+            }
+
+            if (match.status !== 'approved') {
+                banner.classList.add('bg-amber-950/60', 'border-amber-400');
+                banner.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-hourglass-half text-amber-400 text-2xl mt-0.5"></i>
+                        <div>
+                            <p class="text-sm font-black text-amber-200 uppercase">PAYMENT NOT APPROVED YET</p>
+                            <p class="text-xs text-amber-100 mt-0.5">${escapeHtml(match.name)} (${match.bookingCode}) is still <strong>Pending Approval</strong>.</p>
+                        </div>
+                    </div>
+                `;
+                toast('Booking is still pending approval.', 'error');
+                return;
+            }
+
+            // DUPLICATE / SECOND ENTRY CHECK — BLOCK IMMEDIATELY!
+            if (match.checkedInAt) {
+                banner.classList.add('bg-rose-950/80', 'border-rose-500');
+                banner.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-ban text-rose-400 text-2xl mt-0.5 shrink-0"></i>
+                            <div>
+                                <p class="text-sm font-black text-rose-200 uppercase tracking-wide">ENTRY DENIED — ALREADY CHECKED IN / አስቀድሞ ገብቷል</p>
+                                <p class="text-xs text-rose-100 mt-1">
+                                    Ticket <strong class="font-mono text-white">${escapeHtml(match.ticketId)}</strong> for <strong>${escapeHtml(match.name)}</strong> (${escapeHtml(match.packageName)}, ${match.guests} Guest${match.guests > 1 ? 's' : ''}) was ALREADY used at <strong class="text-amber-300 underline">${escapeHtml(match.checkedInAt)}</strong>.
+                                </p>
+                                <p class="text-[11px] text-rose-300 font-bold mt-1">Second entry is strictly blocked.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                toast(`BLOCKED: ${match.ticketId} already checked in at ${match.checkedInAt}!`, 'error');
+                return;
+            }
+
+            // FIRST-TIME VALID ENTRY -> RECORD CHECK-IN TIMESTAMP & LOCK TICKET
+            const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            match.checkedInAt = nowStr;
+            await saveAndSyncBooking(match);
+            refreshAllViews();
+
+            const isVipOrVvip = match.packageId === 'vip' || match.packageId === 'vvip';
+            banner.classList.add('bg-emerald-950/60', 'border-emerald-400');
+            banner.innerHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-2xl mt-0.5 shrink-0"></i>
+                        <div>
+                            <p class="text-sm font-black text-emerald-200 uppercase">ENTRY GRANTED — CHECKED IN (LOCKED)</p>
+                            <p class="text-xs text-white font-bold mt-0.5">${escapeHtml(match.name)} • <span class="font-mono text-gold-300">${escapeHtml(match.ticketId)}</span></p>
+                            <p class="text-xs text-emerald-200">${escapeHtml(match.packageName)} • ${match.guests} Guest${match.guests > 1 ? 's' : ''} • Time: <strong>${nowStr}</strong></p>
+                        </div>
+                    </div>
+                    ${isVipOrVvip ? `
+                        <div class="p-2 rounded-xl bg-rose-950/70 border border-rose-400/40 text-[11px] font-bold text-rose-200">
+                            <i class="fa-solid fa-ban mr-1 text-rose-400"></i>VIP/VVIP Reminder: No Beer (ቢራ) or Jambo (ጃምቦ) allowed.
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            toast(`Checked in: ${match.name} (${match.ticketId})`, 'success');
+        }
+
+        function setOrgFilter(f) {
+            orgStatusFilter = f;
+            document.querySelectorAll('.org-ftab').forEach(btn => {
+                const active = btn.dataset.ofilter === f;
+                btn.classList.toggle('bg-gold-400', active);
+                btn.classList.toggle('text-charcoal-950', active);
+                btn.classList.toggle('bg-charcoal-900', !active);
+            });
+            renderOrganizerList();
+        }
+
+        function renderOrganizerList() {
+            const q = (document.getElementById('org-search-input')?.value || '').trim().toUpperCase();
+            const listEl = document.getElementById('organizer-bookings-list');
+
+            const filtered = bookings.filter(b => {
+                if (orgStatusFilter === 'pending' && b.status !== 'pending') return false;
+                if (orgStatusFilter === 'approved' && (b.status !== 'approved' || b.checkedInAt)) return false;
+                if (orgStatusFilter === 'checked_in' && !b.checkedInAt) return false;
+                if (!q) return true;
+                return (
+                    b.name.toUpperCase().includes(q) ||
+                    b.phone.toUpperCase().includes(q) ||
+                    b.bookingCode.toUpperCase().includes(q) ||
+                    (b.ticketId && b.ticketId.toUpperCase().includes(q))
+                );
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-gray-400 text-center py-8">No records match this filter.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(b => {
+                const isApproved = b.status === 'approved';
+                const isUsed = Boolean(b.checkedInAt);
+                return `
+                    <div class="p-4 rounded-2xl bg-charcoal-900 border ${isUsed ? 'border-rose-400/35' : isApproved ? 'border-emerald-400/30' : 'border-amber-400/30'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-xs font-black text-gold-300">${b.ticketId || b.bookingCode}</span>
+                                ${!isApproved ? `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-amber-400 text-charcoal-950 uppercase">PENDING</span>` : ''}
+                                ${isApproved && !isUsed ? `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-emerald-400 text-charcoal-950 uppercase">READY</span>` : ''}
+                                ${isUsed ? `<span class="px-2 py-0.5 rounded text-[10px] font-black bg-rose-500 text-white uppercase">USED • ${escapeHtml(b.checkedInAt)}</span>` : ''}
+                            </div>
+                            <p class="text-sm font-extrabold text-white truncate">${escapeHtml(b.name)} • <span class="text-gold-300">${escapeHtml(b.packageName)}</span> (×${b.guests})</p>
+                            <p class="text-[11px] text-gray-400">${escapeHtml(b.phone)} • ${escapeHtml(b.paymentMethod)} (${b.totalEtb.toLocaleString()} ETB) • Tx: <span class="font-mono text-gray-300">${escapeHtml(b.txRef)}</span></p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            ${!isApproved ? `
+                                <button type="button" onclick="approveBooking('${b.bookingCode}')" class="px-3 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-charcoal-950 font-black text-xs cursor-pointer">
+                                    Approve &amp; Issue QR
+                                </button>
+                            ` : `
+                                <button type="button" onclick="openETicketModal('${b.bookingCode}')" class="px-2.5 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-gold-300 text-xs font-bold cursor-pointer" title="View QR E-Ticket">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                </button>
+                                ${isUsed ? `
+                                    <button type="button" onclick="processDoorCode('${b.ticketId}')" class="px-3 py-2 rounded-xl bg-rose-950/70 border border-rose-400/50 text-rose-200 font-black text-xs cursor-pointer">
+                                        Checked In (Locked)
+                                    </button>
+                                    <button type="button" onclick="requestOrganizerResetCheckIn('${b.bookingCode}')" class="px-2.5 py-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 border border-white/15 text-gray-400 hover:text-white text-[11px] font-semibold cursor-pointer" title="Organizer Reset Check-In">
+                                        Reset
+                                    </button>
+                                ` : `
+                                    <button type="button" onclick="processDoorCode('${b.ticketId}')" class="px-3.5 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-charcoal-950 font-black text-xs cursor-pointer">
+                                        Check In
+                                    </button>
+                                `}
+                            `}
+                            <button type="button" onclick="requestDeleteBooking('${b.bookingCode}')" class="px-2.5 py-2 rounded-xl bg-charcoal-800 hover:bg-rose-950/60 text-gray-400 hover:text-rose-300 text-xs cursor-pointer" title="Delete">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function approveBooking(bookingCode) {
+            const b = bookings.find(item => item.bookingCode === bookingCode);
+            if (!b) return;
+            b.status = 'approved';
+            b.ticketId = b.ticketId || `TK-${Math.floor(100000 + Math.random() * 900000)}`;
+            await saveAndSyncBooking(b);
+            refreshAllViews();
+            toast(`Approved ${b.name} — Ticket ID ${b.ticketId} generated!`, 'success');
+        }
+
+        function requestOrganizerResetCheckIn(bookingCode) {
+            const b = bookings.find(item => item.bookingCode === bookingCode);
+            if (!b) return;
+            openConfirmModal(
+                'Organizer Override: Reset Entry Lock?',
+                `Ticket ${b.ticketId} (${b.name}) was checked in at ${b.checkedInAt}. Only reset if this was an accidental staff scan.`,
+                async () => {
+                    b.checkedInAt = null;
+                    await saveAndSyncBooking(b);
+                    refreshAllViews();
+                    toast(`Entry lock reset for ${b.ticketId}.`, 'info');
+                }
+            );
+        }
+
+        function requestDeleteBooking(bookingCode) {
+            const b = bookings.find(item => item.bookingCode === bookingCode);
+            if (!b) return;
+            openConfirmModal(
+                'Delete Booking Record?',
+                `Remove ${b.name} (${b.ticketId || b.bookingCode}) permanently from the roster?`,
+                async () => {
+                    bookings = bookings.filter(item => item.bookingCode !== bookingCode);
+                    persistBookings(true);
+                    if (fbUrl) {
+                        try {
+                            await fetch(`${fbUrl}/dj_ermi_v4/bookings/${encodeURIComponent(bookingCode)}.json`, { method: 'DELETE' });
+                        } catch {
+                            retryQueue.push({ op: 'DELETE', code: bookingCode });
+                            persistRetryQueue();
+                        }
+                    }
+                    refreshAllViews();
+                    toast('Record deleted.', 'info');
+                }
+            );
+        }
+
+        // ---------------------------------------------------------------------
+        // CAMERA QR SCANNER (BarcodeDetector + jsQR Fallback + Iframe Safe)
+        // ---------------------------------------------------------------------
+        async function toggleQrCamera() {
+            if (activeStream) {
+                stopQrCamera();
+                return;
+            }
+            const box = document.getElementById('qr-cam-box');
+            const msg = document.getElementById('qr-cam-msg');
+            const label = document.getElementById('cam-btn-label');
+            box.classList.remove('hidden');
+            msg.textContent = 'Starting camera...';
+
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                msg.textContent = 'Camera blocked/unavailable in this preview frame — use manual Ticket ID input below.';
+                toast('Camera blocked in iframe; use manual input below.', 'info');
+                return;
+            }
+
+            try {
+                activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+                const video = document.getElementById('qr-cam-video');
+                video.srcObject = activeStream;
+                await video.play();
+                label.textContent = 'Stop Camera';
+
+                const detector = typeof window.BarcodeDetector === 'function'
+                    ? new window.BarcodeDetector({ formats: ['qr_code'] })
+                    : null;
+                msg.textContent = detector ? 'Scanning QR (BarcodeDetector)...' : 'Scanning QR (jsQR)...';
+
+                const canvas = document.getElementById('qr-cam-canvas');
+                const ctx = canvas.getContext('2d');
+
+                const tick = async () => {
+                    if (!activeStream) return;
+                    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+                        let found = '';
+                        if (detector) {
+                            try {
+                                const codes = await detector.detect(video);
+                                if (codes && codes[0] && codes[0].rawValue) found = codes[0].rawValue;
+                            } catch {}
+                        }
+                        if (!found && typeof jsQR === 'function') {
+                            canvas.width = video.videoWidth;
+                            canvas.height = video.videoHeight;
+                            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                            const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                            const qr = jsQR(frame.data, frame.width, frame.height, { inversionAttempts: 'dontInvert' });
+                            if (qr && qr.data) found = qr.data;
+                        }
+                        if (found) {
+                            const id = extractScanIdentifier(found);
+                            document.getElementById('door-scan-input').value = id;
+                            stopQrCamera();
+                            processDoorCode(id);
+                            return;
+                        }
+                    }
+                    scanFrameId = requestAnimationFrame(tick);
+                };
+                scanFrameId = requestAnimationFrame(tick);
+            } catch {
+                msg.textContent = 'Camera permission denied or unavailable — enter Ticket ID manually below.';
+                toast('Camera unavailable; use manual Ticket ID input.', 'info');
+            }
+        }
+
+        function stopQrCamera() {
+            if (scanFrameId) { cancelAnimationFrame(scanFrameId); scanFrameId = null; }
+            if (activeStream) { activeStream.getTracks().forEach(t => t.stop()); activeStream = null; }
+            const video = document.getElementById('qr-cam-video');
+            if (video) video.srcObject = null;
+            document.getElementById('qr-cam-box').classList.add('hidden');
+            document.getElementById('cam-btn-label').textContent = I18N[lang].scan_cam_btn;
+        }
+
+        // ---------------------------------------------------------------------
+        // PREMIUM EVENT PLANNER
+        // ---------------------------------------------------------------------
+        function toggleEventPlanner() {
+            const body = document.getElementById('planner-body');
+            const chev = document.getElementById('planner-chevron');
+            const hidden = body.classList.toggle('hidden');
+            chev.className = hidden ? 'fa-solid fa-chevron-down ml-1' : 'fa-solid fa-chevron-up ml-1';
+            renderEventPlanner();
+        }
+
+        function renderEventPlanner() {
+            const done = planner.tasks.filter(t => t.done).length;
+            const total = planner.tasks.length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            document.getElementById('planner-badge-pct').textContent = `${pct}% (${done}/${total})`;
+
+            document.getElementById('planner-checklist').innerHTML = planner.tasks.map(t => `
+                <div class="p-3 rounded-2xl bg-charcoal-900 border border-white/10 flex items-center justify-between gap-2">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm cursor-pointer flex-1">
+                        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePlannerItem('${t.id}')" class="w-4 h-4 accent-gold-400">
+                        <span class="${t.done ? 'line-through text-gray-500' : 'text-white'}">${escapeHtml(t.text)}</span>
+                    </label>
+                    <button type="button" onclick="removePlannerItem('${t.id}')" class="text-gray-500 hover:text-rose-400 text-xs px-2 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `).join('');
+
+            document.getElementById('planner-timetable').innerHTML = planner.timetable.map(slot => `
+                <div class="p-3 rounded-2xl bg-charcoal-900 border border-gold-400/20 flex items-center gap-3">
+                    <span class="font-mono text-xs font-black text-gold-300 bg-charcoal-800 px-2.5 py-1 rounded-lg border border-gold-400/25 shrink-0">${escapeHtml(slot.time)}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white">${escapeHtml(slot.title)}</span>
+                </div>
+            `).join('');
+        }
+
+        function addPlannerTask(e) {
+            e.preventDefault();
+            const inp = document.getElementById('new-task-input');
+            const text = inp.value.trim();
+            if (!text) return;
+            planner.tasks.unshift({ id: `p-${Date.now()}`, text, done: false });
+            persistPlanner();
+            inp.value = '';
+            renderEventPlanner();
+        }
+
+        function togglePlannerItem(id) {
+            const t = planner.tasks.find(x => x.id === id);
+            if (t) { t.done = !t.done; persistPlanner(); renderEventPlanner(); }
+        }
+
+        function removePlannerItem(id) {
+            planner.tasks = planner.tasks.filter(x => x.id !== id);
+            persistPlanner();
+            renderEventPlanner();
+        }
+
+        // ---------------------------------------------------------------------
+        // LIVE SYNC (FIREBASE RTDB + RETRY QUEUE) + JSON BACKUP + DEMO RESET
+        // ---------------------------------------------------------------------
+        async function saveAndSyncBooking(b) {
+            persistBookings(true);
+            if (!fbUrl) return;
+            try {
+                const res = await fetch(`${fbUrl}/dj_ermi_v4/bookings/${encodeURIComponent(b.bookingCode)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(b)
+                });
+                if (!res.ok) throw new Error('Sync HTTP error');
+            } catch {
+                retryQueue.push({ op: 'PUT', booking: b });
+                persistRetryQueue();
+            }
+        }
+
+        async function saveFirebaseUrl() {
+            const val = document.getElementById('firebase-url-input').value.trim().replace(/\/+$/, '');
+            fbUrl = val;
+            if (val) store.set(STORAGE_FB_URL, val);
+            else store.remove(STORAGE_FB_URL);
+            updateSyncIndicator();
+            await syncWithFirebase();
+            toast(val ? 'Firebase RTDB URL connected!' : 'Using local browser sync.', 'success');
+        }
+
+        async function syncWithFirebase() {
+            if (!fbUrl) return;
+            // Flush retry queue first
+            const remaining = [];
+            for (const item of retryQueue) {
+                try {
+                    if (item.op === 'PUT') {
+                        const r = await fetch(`${fbUrl}/dj_ermi_v4/bookings/${encodeURIComponent(item.booking.bookingCode)}.json`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(item.booking)
+                        });
+                        if (!r.ok) throw new Error();
+                    } else if (item.op === 'DELETE') {
+                        const r = await fetch(`${fbUrl}/dj_ermi_v4/bookings/${encodeURIComponent(item.code)}.json`, { method: 'DELETE' });
+                        if (!r.ok) throw new Error();
+                    }
+                } catch {
+                    remaining.push(item);
+                }
+            }
+            retryQueue = remaining;
+            persistRetryQueue();
+
+            // Pull & merge safely preserving checkedInAt
+            try {
+                const res = await fetch(`${fbUrl}/dj_ermi_v4/bookings.json`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && typeof data === 'object') {
+                        const remoteArr = Object.values(data).filter(Boolean);
+                        bookings = mergeBookingsPreservingCheckIn(bookings, remoteArr);
+                        persistBookings(true);
+                        refreshAllViews();
+                    }
+                }
+            } catch {}
+        }
+
+        function updateSyncIndicator() {
+            const dot = document.getElementById('sync-indicator-dot');
+            const txt = document.getElementById('sync-indicator-text');
+            if (fbUrl) {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse';
+                txt.className = 'font-bold text-sky-300';
+                txt.textContent = 'Firebase RTDB + Local Sync Active';
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                txt.className = 'font-bold text-emerald-300';
+                txt.textContent = 'Local + BroadcastChannel Ready';
+            }
+        }
+
+        function exportBackupJson() {
+            const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), bookings, planner }, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `dj-ermi-backup-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('JSON backup exported!', 'success');
+        }
+
+        function importBackupJson(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (Array.isArray(parsed.bookings)) {
+                        bookings = parsed.bookings;
+                        persistBookings(true);
+                    }
+                    if (parsed.planner) {
+                        planner = parsed.planner;
+                        persistPlanner();
+                    }
+                    refreshAllViews();
+                    toast('Backup imported successfully!', 'success');
+                } catch {
+                    toast('Invalid JSON backup file.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmResetDemoData() {
+            openConfirmModal(
+                'Reset Demo Data?',
+                'This restores MP-112158 (Ermias negestat — Ready), TK-482910 (Selamawit Tadesse — VIP), and BK-519034 (Dawit Bekele — Pending).',
+                () => {
+                    bookings = JSON.parse(JSON.stringify(DEFAULT_BOOKINGS));
+                    planner = JSON.parse(JSON.stringify(DEFAULT_PLANNER));
+                    persistBookings(true);
+                    persistPlanner();
+                    document.getElementById('door-status-banner').classList.add('hidden');
+                    refreshAllViews();
+                    toast('Demo records restored!', 'success');
+                }
+            );
+        }
+
+        // ---------------------------------------------------------------------
+        // SHARE MODAL, IN-APP CONFIRM MODAL, BILINGUAL & HELPERS
+        // ---------------------------------------------------------------------
+        function openShareModal() {
+            const url = window.location.href;
+            document.getElementById('share-link-input').value = url;
+            drawHighContrastQr(document.getElementById('poster-qr-canvas'), url, 170);
+            const modal = document.getElementById('share-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyShareUrl() {
+            copyText(document.getElementById('share-link-input').value, 'Client Link');
+        }
+
+        function downloadPosterQrPng() {
+            const canvas = document.getElementById('poster-qr-canvas');
+            const a = document.createElement('a');
+            a.href = canvas.toDataURL('image/png');
+            a.download = 'dj-ermi-poster-qr.png';
+            a.click();
+            toast('Poster QR downloaded!', 'success');
+        }
+
+        function openConfirmModal(title, body, onConfirm) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-body').textContent = body;
+            const okBtn = document.getElementById('confirm-modal-ok-btn');
+            okBtn.onclick = () => {
+                closeConfirmModal();
+                onConfirm();
+            };
+            const m = document.getElementById('confirm-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const m = document.getElementById('confirm-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function toggleLang() {
+            lang = lang === 'en' ? 'am' : 'en';
+            document.getElementById('lang-toggle-text').textContent = lang === 'en' ? 'EN / አማርኛ' : 'አማርኛ / EN';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (I18N[lang][k]) el.textContent = I18N[lang][k];
+            });
+            refreshAllViews();
+        }
+
+        function copyText(text, label) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch {}
+            document.body.removeChild(ta);
+            toast(`${label} copied: ${text}`, 'success');
+        }
+
+        function toast(message, type = 'info') {
+            const wrap = document.getElementById('toast-container');
+            const div = document.createElement('div');
+            const colors = {
+                success: 'bg-charcoal-800 border-emerald-400/60 text-emerald-200',
+                error: 'bg-rose-950 border-rose-400 text-rose-100',
+                info: 'bg-charcoal-800 border-gold-400/60 text-gold-200'
+            };
+            div.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold transition-all ${colors[type] || colors.info}`;
+            div.textContent = message;
+            wrap.appendChild(div);
+            setTimeout(() => {
+                div.style.opacity = '0';
+                setTimeout(() => div.remove(), 250);
+            }, 3200);
+        }
+
+        function escapeHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function refreshAllViews() {
+            applySavedLogo();
+            renderPackages();
+            updateBookingTotal();
+            refreshOrganizerStats();
+            renderOrganizerList();
+            renderEventPlanner();
+            persistRetryQueue();
+            if (lastLookupQuery) quickLookup(lastLookupQuery);
+        }
+
+        // Initial Boot
+        document.getElementById('firebase-url-input').value = fbUrl;
+        updateSyncIndicator();
+        refreshAllViews();
+        if (fbUrl) {
+            syncWithFirebase();
+            setInterval(syncWithFirebase, 12000);
+        }
+    </script>
+</body>
+</html>
